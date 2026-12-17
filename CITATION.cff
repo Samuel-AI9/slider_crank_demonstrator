@@ -2,9 +2,8 @@ cff-version: 1.2.0
 message: "If you use this design or firmware, please cite it as below."
 title: "Motorized slider-crank demonstrator: ESP32 firmware, CAD files and test data"
 type: software
-version: 1.0.0
-date-released: "YYYY-MM-DD"   # set the release date
-authors:
+version: 1.0.1
+date-released: "2026-12-18"
   - family-names: Adetunji
     given-names: Samuel I.
     affiliation: "Department of Mechanical Engineering, University of Ibadan, Nigeria"
@@ -12,11 +11,10 @@ authors:
     given-names: Moradeyo K.
     affiliation: "Department of Mechanical Engineering, University of Ibadan, Nigeria"
 license: MIT
-repository-code: "https://github.com/YOUR-USERNAME/slider-crank-demonstrator"
+repository-code: "https://github.com/Samuel-AI9/slider_crank_demonstrator"
 keywords:
   - slider-crank mechanism
   - kinematic analysis
   - stepper motor
   - ESP32
   - engineering education
-# doi: "10.5281/zenodo.XXXXXXX"   # add after Zenodo issues the DOI, then re-release
