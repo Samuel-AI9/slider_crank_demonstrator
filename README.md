@@ -2,7 +2,7 @@
 
 A low-cost teaching mechanism for the Theory of Machines laboratory, University of Ibadan.
 A NEMA 17 stepper motor turns an acrylic crank at 20 to 60 rpm. An ESP32 serves a phone dashboard that shows
-crank angle, slider displacement, speed, velocity and acceleration, and records a CSV file.
+crank angle, slider displacement, speed, velocity and acceleration, and records a CSV file of angle and displacement values.
 
 | Quantity | Value |
 |---|---|
@@ -15,9 +15,9 @@ crank angle, slider displacement, speed, velocity and acceleration, and records 
 ## Repository layout
 
 - `firmware/slider_crank_esp32/` - ESP32 sketch (`slider_crank_esp32.ino`) and `secrets.example.h`
-- `cad/` - Fusion 360 export, part files and drawings
-- `data/` - recorded test runs (CSV) and the test log
-- `docs/` - wiring diagram, photos and the paper
+- `cad/` - full assembly (`Slider_Crank.step`) and 2D drawing (`slider_crank_2D.pdf`)
+- `data/` - recorded 20 rpm test run (CSV and Excel), column description and test log
+- `docs/` - dashboard screenshots (`docs/images/`) and notes
 
 ## Hardware
 
@@ -38,7 +38,9 @@ Wiring used by the firmware:
 | A4988 STEP | 4 |
 | A4988 ENABLE (active low) | 18 |
 | A4988 MS1, MS2, MS3 (all driven high for 1/16 step) | 19, 21, 5 |
-| A4988 DIR | not driven by this firmware; hold it at a fixed level in hardware (state here how it is wired) |
+| A4988 DIR | not driven by this firmware; tied to the ESP32 GND (logic low), so the crank turns in one fixed direction |
+
+A4988 SLEEP and RESET are joined by one jumper wire, which keeps the driver out of sleep and reset. The 4.87 V logic rail enters the ESP32 through its 5 V pin.
 
 Safety notes: join all grounds; set the A4988 current limit from the motor rating using a measured reference voltage;
 never feed more than 3.6 V to the ESP32 3V3 pin (use the 5 V / VIN pin for a 5 V logic supply).
@@ -57,7 +59,7 @@ never feed more than 3.6 V to the ESP32 3V3 pin (use the 5 V / VIN pin for a 5 V
    (slider farthest from the axle, x = 358.0 mm). This is the zero position because the motor runs open loop.
 2. Power the unit and join the ESP32 access point. Open the address printed on the serial monitor (usually `http://192.168.4.1`).
 3. Press "set current position as 0 deg", set the speed (20 to 60 rpm) and press start. The speed ramps up from 15 rpm at 90 rpm per second.
-4. Use the record button to download a CSV file of the run.
+4. Use the record button to download a CSV file of the run (columns are described in `data/README.md`).
 
 Commands sent over the WebSocket on port 81: `S<rpm>` sets the target speed, `T` starts or stops, `Z` sets the current position as 0 deg.
 Telemetry is sent every 100 ms as JSON with the fields `rpm`, `ang`, `abs`, `pos`, `rail`, `vy`, `vel`, `acc`.
@@ -76,3 +78,4 @@ Velocity and acceleration use the exact first and second derivatives of x with r
 
 Code: MIT (`LICENSE`). Drawings, data and documents: CC BY 4.0 (`LICENSE-DESIGN.md`).
 To cite this work, use the DOI shown on the Zenodo record for this repository (or GitHub's "Cite this repository" button).
+
