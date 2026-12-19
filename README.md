@@ -11,6 +11,7 @@ crank angle, slider displacement, speed, velocity and acceleration, and records 
 | Stroke 2r | 176.0 mm |
 | Slider distance from axle at top dead centre, r + l | 358.0 mm |
 | Step mode | 1/16 microstepping, 3200 steps per crank revolution |
+Note: "The crank holes in this model are 90.0 mm apart. The built crank is 88.0 mm centre to centre, and the firmware and the paper use 88.0 mm."
 
 ## Repository layout
 
