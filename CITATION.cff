@@ -3,7 +3,7 @@ message: "If you use this design or firmware, please cite it as below."
 title: "Motorized slider-crank demonstrator: ESP32 firmware, CAD files and test data"
 type: software
 version: 1.0.1
-date-released: "2026-12-18"
+date-released: "2026-12-20"
   - family-names: Adetunji
     given-names: Samuel I.
     affiliation: "Department of Mechanical Engineering, University of Ibadan, Nigeria"
