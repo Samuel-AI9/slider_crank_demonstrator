@@ -17,7 +17,7 @@ crank angle, slider displacement, speed, velocity and acceleration, and records 
 - `firmware/slider_crank_esp32/` - ESP32 sketch (`slider_crank_esp32.ino`) and `secrets.example.h`
 - `cad/` - full assembly (`Slider_Crank.step`) and 2D drawing (`slider_crank_2D.pdf`)
 - `data/` - recorded 20 rpm test run (CSV and Excel), column description and test log
-- `docs/` - dashboard screenshots (`docs/images/`) and notes
+- `docs/` - dashboard screenshots (`docs/`) and notes
 
 ## Hardware
 
