@@ -1,1 +1,11 @@
-
+{
+  "title": "Motorized slider-crank demonstrator: ESP32 firmware, CAD files and test data",
+  "upload_type": "software",
+  "description": "Firmware, drawings and test data for a motorized slider-crank demonstrator (crank radius 88.0 mm, connecting-rod length 270.0 mm, stroke 176.0 mm) built from clear acrylic and driven by a NEMA 17 stepper motor, an A4988 driver and an ESP32 with a WebSocket dashboard.",
+  "creators": [
+    {"name": "Adetunji, Samuel I.", "affiliation": "Department of Mechanical Engineering, University of Ibadan, Nigeria"},
+    {"name": "Odunfa, Moradeyo K.", "affiliation": "Department of Mechanical Engineering, University of Ibadan, Nigeria"}
+  ],
+  "license": "MIT",
+  "keywords": ["slider-crank mechanism", "kinematic analysis", "stepper motor", "ESP32", "engineering education"]
+}
